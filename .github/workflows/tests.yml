@@ -1,0 +1,78 @@
+name: tests
+
+# One-click run: triggered automatically on push / PR to main, and manually
+# from the Actions tab via "Run workflow" (workflow_dispatch).
+#
+# The canonical pipeline is always the same three steps:
+#   npm ci
+#   npx playwright install --with-deps chromium
+#   npx playwright test
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # Release gate: API + E2E must be green on every PR (see docs/TEST_STRATEGY.md §10).
+  gate:
+    name: API + E2E (gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser (chromium) + OS deps
+        run: npx playwright install --with-deps chromium
+
+      - name: Run API + E2E tests
+        run: npx playwright test --project=api --project=e2e
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-gate
+          path: playwright-report/
+          retention-days: 14
+
+  # Iframe reverse-proxy demo: covered in CI but excluded from the release gate.
+  iframe-demo:
+    name: iframe demo (non-gating)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser (chromium) + OS deps
+        run: npx playwright install --with-deps chromium
+
+      # playwright.config.ts auto-starts server.js on CI (reuseExistingServer: false).
+      - name: Run iframe demo tests
+        run: npx playwright test --project=iframe
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-iframe
+          path: playwright-report/
+          retention-days: 14

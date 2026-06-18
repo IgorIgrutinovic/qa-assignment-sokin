@@ -1,0 +1,27 @@
+{
+  "name": "automationexercise-iframe-playwright",
+  "version": "1.0.0",
+  "description": "Example npm project: a local page embeds automationexercise.com in an iframe, and Playwright tests drive it.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "pretest": "node pre-run.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "iframe",
+    "automationexercise",
+    "e2e"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^25.9.3",
+    "typescript": "^6.0.3"
+  }
+}

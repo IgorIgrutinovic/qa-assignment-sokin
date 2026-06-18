@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation Exercise — Embedded Test Harness</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f4f5f7; }
+    header {
+      background: #1b2838; color: #fff; padding: 12px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+    header .badge {
+      background: #ff6f00; color: #fff; font-size: 11px; padding: 2px 8px;
+      border-radius: 10px; text-transform: uppercase; letter-spacing: .5px;
+    }
+    #frame-wrap { padding: 16px; }
+    iframe#site {
+      width: 100%; height: calc(100vh - 100px); border: 1px solid #ccc;
+      border-radius: 6px; background: #fff;
+    }
+    footer { font-size: 12px; color: #666; padding: 4px 20px 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Automation Exercise — Embedded Test Harness</h1>
+    <span class="badge">iframe</span>
+  </header>
+
+  <div id="frame-wrap">
+    <!-- The target website under test, embedded as an iframe.
+         src points at the LOCAL reverse proxy ("/" on this same server),
+         which serves automationexercise.com with X-Frame-Options stripped,
+         so the frame renders in a normal browser too. -->
+    <iframe
+      id="site"
+      title="Automation Exercise site under test"
+      src="http://localhost:3000/"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <footer>
+    This page embeds <code>automationexercise.com</code> (via the local reverse proxy) in an iframe
+    so Playwright can drive it via <code>frameLocator('#site')</code>.
+    Open this page at <code>http://localhost:3000/__embed</code> — not via <code>file://</code>.
+  </footer>
+</body>
+</html>
